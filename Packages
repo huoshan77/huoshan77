@@ -1,16 +1,16 @@
 Package: com.local.dybigbar
 Version: 1.1.0
 Architecture: iphoneos-arm64e
-Maintainer: me
+Maintainer: 火山77
 Installed-Size: 172
 Depends: mobilesubstrate
 Filename: debs/com.local.dybigbar_1.1.0_iphoneos-arm64e.deb
-Size: 10852
-MD5sum: 619208732e1a5febab02dd38a1720f58
-SHA1: 4f82d63dc8895ba532b80de7cd2be57017f0bcf7
-SHA256: 67f4ec1d11682900abb43ea6e0059e9b57b71a5fb2635845ba4d8d6ae8d8c65c
+Size: 10860
+MD5sum: 537dd142fe3c319a433690549a9fa9ce
+SHA1: b86264ee1727464c852f44a72ca4e2c388be2bfc
+SHA256: 7f0ae9268f61497ed773887aed11a88ec33e6434e00597173df7317c3d7ea17c
 Section: Tweaks
 Description: 抖音进度条粗细设置
-Author: me
+Author: 火山77
 Name: 抖音进度条（Roothide）
 
