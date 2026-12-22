@@ -1,0 +1,129 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+ 
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Install tools
+        run: |
+          brew install ldid make
+          git clone --recursive https://github.com/roothide/theos.git "$HOME/theos"
+ 
+      - name: Write source
+        run: |
+          mkdir tweak && cd tweak
+ 
+          cat > Makefile <<'EOF'
+          TARGET := iphone:clang:latest:15.0
+          ARCHS = arm64 arm64e
+          include $(THEOS)/makefiles/common.mk
+          TWEAK_NAME = DYBigBar
+          DYBigBar_FILES = Tweak.x
+          DYBigBar_CFLAGS = -fobjc-arc
+          DYBigBar_FRAMEWORKS = UIKit
+          include $(THEOS_MAKE_PATH)/tweak.mk
+          EOF
+ 
+          cat > control <<'EOF'
+          Package: com.local.dybigbar
+          Name: DYBigBar
+          Version: 1.0.0
+          Architecture: iphoneos-arm64e
+          Description: Thicker Douyin progress bar with larger touch area
+          Maintainer: me
+          Author: me
+          Section: Tweaks
+          Depends: mobilesubstrate
+          EOF
+ 
+          cat > DYBigBar.plist <<'EOF'
+          { Filter = { Bundles = ( "com.ss.iphone.ugc.Aweme" ); }; }
+          EOF
+ 
+          cat > Tweak.x <<'EOF'
+          #import <UIKit/UIKit.h>
+ 
+          static const CGFloat kScaleY = 3.0;    // 加粗倍数：4pt -> 12pt
+          static const CGFloat kTouchUp = 24.0;  // 向上扩大的触摸范围
+          static const CGFloat kTouchDown = 8.0; // 向下扩大的触摸范围
+ 
+          @interface AWEFeedProgressSlider : UIView
+          @end
+          @interface AWEDPlayerProgressContainerView : UIView
+          @end
+ 
+          static void DYThicken(UIView *v) {
+              CGAffineTransform t = CGAffineTransformMakeScale(1.0, kScaleY);
+              if (!CGAffineTransformEqualToTransform(v.transform, t)) v.transform = t;
+          }
+ 
+          static UIView *DYFindSlider(UIView *root) {
+              Class cls = NSClassFromString(@"AWEFeedProgressSlider");
+              for (UIView *s in root.subviews) {
+                  if (cls && [s isKindOfClass:cls]) return s;
+                  UIView *found = DYFindSlider(s);
+                  if (found) return found;
+              }
+              return nil;
+          }
+ 
+          %hook AWEFeedProgressSlider
+ 
+          - (void)didMoveToWindow {
+              %orig;
+              DYThicken(self);
+          }
+ 
+          - (void)layoutSubviews {
+              %orig;
+              DYThicken(self);
+          }
+ 
+          // 抖音重新设置位置时，先还原缩放，避免加粗被抵消
+          - (void)setFrame:(CGRect)frame {
+              self.transform = CGAffineTransformIdentity;
+              %orig(frame);
+              DYThicken(self);
+          }
+ 
+          - (BOOL)pointInside:(CGPoint)p withEvent:(UIEvent *)e {
+              // 本地坐标会被放大 kScaleY 倍，所以这里要除回去
+              CGRect r = self.bounds;
+              r.origin.y -= kTouchUp / kScaleY;
+              r.size.height += (kTouchUp + kTouchDown) / kScaleY;
+              return CGRectContainsPoint(r, p) || %orig;
+          }
+ 
+          %end
+ 
+          %hook AWEDPlayerProgressContainerView
+ 
+          - (UIView *)hitTest:(CGPoint)p withEvent:(UIEvent *)e {
+              UIView *s = DYFindSlider(self);
+              if (s && !self.hidden && self.alpha > 0.01 && self.userInteractionEnabled
+                  && !s.hidden && s.alpha > 0.01 && s.userInteractionEnabled) {
+                  CGRect r = [s convertRect:s.bounds toView:self];
+                  r.origin.y -= kTouchUp;
+                  r.size.height += kTouchUp + kTouchDown;
+                  if (CGRectContainsPoint(r, p)) return s;
+              }
+              return %orig;
+          }
+ 
+          %end
+          EOF
+ 
+      - name: Build
+        run: |
+          cd tweak
+          export THEOS="$HOME/theos"
+          gmake package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+ 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DYBigBar-roothide
+          path: tweak/packages/*.deb
+ 
