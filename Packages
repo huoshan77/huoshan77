@@ -1,33 +1,19 @@
 Package: com.be-huge.insulation
-Version: 0.1.38.1+auto3
+Version: 0.1.38.1+auto6
 Architecture: iphoneos-arm64
 Maintainer: doimty
 Depends: firmware (>= 15.0)
-Conflicts: com.be-huge.insulation.autocharge
-Replaces: com.be-huge.insulation.autocharge
-Filename: debs/com.be-huge.insulation_0.1.38.1+auto3_iphoneos-arm64.deb
-Size: 65884
-MD5sum: 69ad2f3be03b38d2ffb22b2f4942aee7
-SHA1: b34c31e83e0566140bb385e9c79446e8d14095c2
-SHA256: 0a9c425d9957d47a83b99b0605aafd8becdbfe8c389f3b952c29fe903a7c779b
+Conflicts: com.be-huge.insulation.autocharge, com.be-huge.insulation.refresh
+Replaces: com.be-huge.insulation.autocharge, com.be-huge.insulation.refresh
+Filename: debs/com.be-huge.insulation_0.1.38.1+auto6_iphoneos-arm64.deb
+Size: 66000
+MD5sum: 8062df6f61a92a58abdedcee7eb21aa8
+SHA1: 4e971652225d93118f5a6ac7cbdc9ce64af02764
+SHA256: 8f652b0440eabf2aff8edac312f30d4d8627c41c86600861c0d0595521eaf7b5
 Section: Tweaks
 Description: 解除温控，集成充电自动切换（插电防止温控降频，拔电回苹果原生）。支持命令行切换模式：ins off（原生温控）/ ins low（低功耗）/ ins max（全性能）/ ins status（查看当前模式）
 Author: be-huge & doimty
 Name: insulation（AI 二改自用）
-
-Package: com.be-huge.insulation.refresh
-Version: 1.2
-Architecture: iphoneos-arm64e
-Maintainer: local
-Depends: com.be-huge.insulation (>= 0.1.38.1), mobilesubstrate
-Filename: debs/com.be-huge.insulation.refresh_1.2_iphoneos-arm64e.deb
-Size: 3816
-MD5sum: 4df77727940067ce1f271834b1638730
-SHA1: 0b29aa6408a5fd4a27daa7b94266987ca02f5376
-SHA256: fc29f391151446d0c3307cf7c4a6d7dd6b310519364cd859d4c6f50858ad1168
-Section: Tweaks
-Description: CPU 模式变化时自动刷新 insulation 设置页
-Name: insulation 设置页实时刷新
 
 Package: com.local.dybigbar
 Version: 1.2.0
