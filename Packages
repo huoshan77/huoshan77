@@ -6,14 +6,14 @@ Depends: firmware (>= 15.0)
 Conflicts: com.be-huge.insulation.autocharge
 Replaces: com.be-huge.insulation.autocharge
 Filename: debs/com.be-huge.insulation_0.1.38.1+auto3_iphoneos-arm64.deb
-Size: 65880
-MD5sum: 3875ca26e140edae7a35a5e40f8d1801
-SHA1: cead89b713be5c5b31133c3326b8022eb45df022
-SHA256: 2c928773882bddb70b8c5db3dad47da8738c5312028bb9189477d302002f6c3d
+Size: 65884
+MD5sum: 69ad2f3be03b38d2ffb22b2f4942aee7
+SHA1: b34c31e83e0566140bb385e9c79446e8d14095c2
+SHA256: 0a9c425d9957d47a83b99b0605aafd8becdbfe8c389f3b952c29fe903a7c779b
 Section: Tweaks
 Description: 解除温控，集成充电自动切换（插电防止温控降频，拔电回苹果原生）。支持命令行切换模式：ins off（原生温控）/ ins low（低功耗）/ ins max（全性能）/ ins status（查看当前模式）
 Author: be-huge & doimty
-Name: insulation（火山自用）
+Name: insulation（AI 二改自用）
 
 Package: com.local.dybigbar
 Version: 1.2.0
