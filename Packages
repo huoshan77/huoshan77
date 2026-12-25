@@ -15,6 +15,20 @@ Description: 解除温控，集成充电自动切换（插电防止温控降频�
 Author: be-huge & doimty
 Name: insulation（AI 二改自用）
 
+Package: com.be-huge.insulation.refresh
+Version: 1.2
+Architecture: iphoneos-arm64e
+Maintainer: local
+Depends: com.be-huge.insulation (>= 0.1.38.1), mobilesubstrate
+Filename: debs/com.be-huge.insulation.refresh_1.2_iphoneos-arm64e.deb
+Size: 3816
+MD5sum: 4df77727940067ce1f271834b1638730
+SHA1: 0b29aa6408a5fd4a27daa7b94266987ca02f5376
+SHA256: fc29f391151446d0c3307cf7c4a6d7dd6b310519364cd859d4c6f50858ad1168
+Section: Tweaks
+Description: CPU 模式变化时自动刷新 insulation 设置页
+Name: insulation 设置页实时刷新
+
 Package: com.local.dybigbar
 Version: 1.2.0
 Architecture: iphoneos-arm64e
