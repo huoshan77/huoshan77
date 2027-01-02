@@ -1,16 +1,16 @@
 Package: com.be-huge.insulation
-Version: 0.1.38.1+auto12
+Version: 0.1.38.1+auto13
 Architecture: iphoneos-arm64e
 Maintainer: doimty
 Installed-Size: 828
 Depends: firmware (>= 15.0), com.opa334.altlist
 Conflicts: com.be-huge.insulation.autocharge, com.be-huge.insulation.refresh
 Replaces: com.be-huge.insulation.autocharge, com.be-huge.insulation.refresh
-Filename: debs/com.be-huge.insulation_0.1.38.1+auto12_iphoneos-arm64e.deb
-Size: 70300
-MD5sum: ae7d074af63d22aa6cf6af8aec200b74
-SHA1: c7d3a01b118018fa97d7e559755077423a5054f2
-SHA256: 1e5221ae4cdec4bbe3d7aa840985c78050ecde584cc711d13b928bec43464366
+Filename: debs/com.be-huge.insulation_0.1.38.1+auto13_iphoneos-arm64e.deb
+Size: 70308
+MD5sum: 2974d22778182d4e3860cb9a5e5abea2
+SHA1: 30a35d9f20939026a9f02be574f91e22515861f0
+SHA256: 75fb5a3caab813bc502247e181ce8e0d2a2f5896b588b0ba6a0353be390a2d53
 Section: Tweaks
 Description: 解除温控，一切从简即可。支持命令行切换模式：ins off（原生温控）/ ins low（低功耗）/ ins max（全性能）/ ins status（查看当前模式）
 Author: be-huge & doimty
